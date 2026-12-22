@@ -1,0 +1,11 @@
+{
+  "name": "StäffelesGang Fotos",
+  "short_name": "SG Fotos",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f3f1",
+  "theme_color": "#f3f3f1",
+  "icons": [{ "src": "icon.png", "sizes": "180x180", "type": "image/png" }]
+}

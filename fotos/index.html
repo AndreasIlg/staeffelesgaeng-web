@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Only own files and GitHub's API: nothing else could read or send the key -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; connect-src 'self' https://api.github.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f3f3f1">
+  <title>StäffelesGang Fotos</title>
+  <link rel="icon" href="../favicon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="fotos.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <noscript><p>Diese Seite braucht JavaScript.</p></noscript>
+
+    <section id="login" hidden>
+      <h1>Fotos</h1>
+      <p class="lead">Hier veröffentliche ich Fotos für die Highlights der App. Ohne Schlüssel lässt sich nichts ändern.</p>
+      <form id="login-form">
+        <label for="token">GitHub-Schlüssel</label>
+        <input id="token" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" placeholder="github_pat_…" required>
+        <button class="button primary" type="submit">Anmelden</button>
+      </form>
+      <p class="meta">Der Schlüssel bleibt in diesem Browser. Er darf nur in das Repository der Website schreiben. <a href="https://github.com/settings/personal-access-tokens/new" rel="noopener">Neuen Schlüssel erstellen</a></p>
+    </section>
+
+    <section id="list" hidden>
+      <header class="bar">
+        <h1>Fotos</h1>
+        <button class="link" id="logout" type="button">Abmelden</button>
+      </header>
+      <input id="search" type="search" placeholder="Highlight, Viertel oder Bezirk suchen" aria-label="Highlight, Viertel oder Bezirk suchen">
+      <div class="chips">
+        <button class="chip" id="nearby" type="button" aria-pressed="false">In meiner Nähe</button>
+        <button class="chip" id="missing" type="button" aria-pressed="false">Ohne Foto</button>
+        <button class="chip" id="own" type="button" aria-pressed="false">Meine Fotos</button>
+      </div>
+      <p class="meta" id="count" aria-live="polite"></p>
+      <ul id="rows"></ul>
+      <button class="button" id="more" type="button" hidden>Mehr anzeigen</button>
+    </section>
+
+    <section id="detail" hidden>
+      <button class="link" id="back" type="button">Zurück</button>
+      <h1 id="name"></h1>
+      <p class="meta" id="place"></p>
+      <img id="current" alt="" hidden>
+      <p id="state"></p>
+      <label class="button primary" id="pick">
+        <span id="pick-label">Foto hinzufügen</span>
+        <input id="file" type="file" accept="image/*">
+      </label>
+      <button class="button danger" id="remove" type="button" hidden>Mein Foto löschen</button>
+    </section>
+
+    <section id="preview" hidden>
+      <h1>Gesichter oder Kennzeichen zu erkennen?</h1>
+      <p>Tipp auf das Bild, um es groß zu sehen, und schau auch in den Hintergrund. Alle Nutzer sehen das Foto bei „<span id="preview-name"></span>“.</p>
+      <div class="zoom" id="zoom"><img id="photo" alt="Vorschau"></div>
+      <button class="button primary" id="publish" type="button">Veröffentlichen</button>
+      <button class="button" id="discard" type="button">Verwerfen</button>
+    </section>
+
+    <p id="message" role="status" hidden></p>
+  </main>
+</body>
+</html>

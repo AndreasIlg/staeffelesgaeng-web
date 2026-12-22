@@ -1,0 +1,199 @@
+/* Photo page of the developer: made for one hand on a phone */
+
+main {
+  padding: calc(1.25rem + env(safe-area-inset-top)) 1.25rem calc(2rem + env(safe-area-inset-bottom));
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+#detail h1,
+#preview h1 {
+  font-size: 1.8rem;
+  overflow-wrap: break-word;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-top: 1.25rem;
+}
+
+input[type='password'],
+input[type='search'] {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 0.9rem;
+  border: 1px solid #b4b4ae;
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--ink);
+  font: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  margin: 0.75rem 0 0;
+  border: 1px solid #b4b4ae;
+  border-radius: 16px;
+  background: #ffffff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button.primary {
+  border-color: var(--yellow);
+  background: var(--yellow);
+}
+
+.button.danger {
+  color: #c9251c;
+}
+
+.link {
+  padding: 0.6rem 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--yellow);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+button:disabled,
+.button.busy {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+button:focus-visible,
+input:focus-visible,
+.button:focus-within,
+.zoom:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* The label around it is the button */
+#file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+.chip {
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid #b4b4ae;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.chip[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--yellow);
+  font-weight: 600;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.row {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--step-open);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.row strong,
+.row span {
+  display: block;
+}
+
+.row span {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+#current {
+  display: block;
+  max-width: 100%;
+  max-height: 45vh;
+  margin: 0 0 0.75rem;
+  border-radius: 16px;
+}
+
+.zoom {
+  overflow: auto;
+  max-height: 55vh;
+  border-radius: 16px;
+  background: var(--step-open);
+  cursor: zoom-in;
+}
+
+.zoom img {
+  display: block;
+  max-width: 100%;
+  max-height: 55vh;
+  margin: 0 auto;
+}
+
+/* One pixel of the photo per point: large enough to read a number plate */
+.zoom.large {
+  cursor: zoom-out;
+}
+
+.zoom.large img {
+  max-width: none;
+  max-height: none;
+}
+
+#message {
+  position: sticky;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  margin: 1.25rem 0 0;
+  padding: 0.9rem 1rem;
+  border-radius: 16px;
+  background: var(--ink);
+  color: #ffffff;
+}
