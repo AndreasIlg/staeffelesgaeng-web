@@ -1,5 +1,5 @@
 /**
- * StäffelesGang - The developer's page for highlight photos
+ * StäffelesGäng - The developer's page for highlight photos
  * Pick a highlight, take a photo, look at it once more, publish. The key lies in this browser
  * only; whoever finds the page can do nothing without it.
  */

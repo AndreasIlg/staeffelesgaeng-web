@@ -1,17 +1,17 @@
 /**
- * StäffelesGang - Publishes highlight photos to this GitHub Pages site
+ * StäffelesGäng - Publishes highlight photos to this GitHub Pages site
  * Used only by the developer's photo page, with the own GitHub access token. Every change is one
  * commit (picture, list and removal of the old picture together), so the site is never half done.
  * The app reads the list in src/services/livePhotoStore.ts.
  */
 
-const API = 'https://api.github.com/repos/AndreasIlg/staeffelesgang-web';
+const API = 'https://api.github.com/repos/AndreasIlg/staeffelesgaeng-web';
 const BRANCH = 'main';
 const FOLDER = 'photos';
 const MANIFEST_FILE = 'index.json';
 const MAX_ATTEMPTS = 3;
 /** Named explicitly: otherwise GitHub puts the account's own address into the public commit. */
-const COMMIT_IDENTITY = { name: 'StäffelesGang', email: 'staeffelesgang@proton.me' };
+const COMMIT_IDENTITY = { name: 'StäffelesGäng', email: 'staeffelesgaeng@proton.me' };
 
 export class PhotoPublishError extends Error {}
 
